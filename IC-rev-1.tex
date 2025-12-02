@@ -1,0 +1,233 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\providecommand{\mathbb}[1]{\mathbf{#1}}  % ensure \mathbb works everywhere
+
+\title{Information Chemistry}
+
+\author{J.~R.~Dunkley}
+\date{\today}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{theorem}[proposition]{Theorem}
+
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+\begin{document}
+	\maketitle
+
+\section{Single Fisher-K\"ahler information cell}
+\label{sec:single-cell}
+
+Our intrinsic microscopic object is a single \emph{Fisher-K\"ahler information cell}. It is specified by
+a finite dimensional Hilbert space \(H\) of dimension \(d\), a fixed nondegenerate spectrum
+\[
+\lambda = (\lambda_1,\dots,\lambda_d),
+\qquad
+\lambda_i > 0,
+\quad
+\sum_{i=1}^d \lambda_i = 1,
+\quad
+\lambda_i \neq \lambda_j \text{ for } i \neq j,
+\]
+and the corresponding coadjoint orbit of faithful density operators
+\[
+O_\lambda
+=
+\bigl\{
+\rho = U \rho_\lambda U^\dagger
+:
+U \in U(H)
+\bigr\},
+\qquad
+\rho_\lambda = \operatorname{diag}(\lambda_1,\dots,\lambda_d).
+\]
+
+\paragraph{Tangent structure and spectral data.}
+At each \(\rho \in O_\lambda\) the tangent space is given by commutators
+\begin{equation}
+	T_\rho O_\lambda
+	=
+	\bigl\{
+	\mathrm{i}[H_0,\rho] : H_0^\dagger = H_0
+	\bigr\}.
+	\label{eq:tangent-orbit-cell}
+\end{equation}
+In the eigenbasis of \(\rho\) we write
+\[
+\rho = U \,\operatorname{diag}(\lambda_1,\dots,\lambda_d)\, U^\dagger,
+\qquad
+X^\sim = U^\dagger X U,
+\]
+so that any tangent vector is represented by a Hermitian matrix \(X^\sim\) with vanishing diagonal,
+\begin{equation}
+	X^\sim_{ii} = 0,
+	\qquad
+	X^\sim_{ij} = X^\sim_{ji} \quad (i \neq j).
+	\label{eq:cell-tangent-eig}
+\end{equation}
+
+The cell carries three primary arrays of spectral data, defined for each ordered pair \(i \neq j\):
+\begin{align}
+	c_{ij} &= \frac{\lambda_i - \lambda_j}{\log \lambda_i - \log \lambda_j}
+	&&\text{(BKM resistance coefficient)},\label{eq:cell-cij}\\[4pt]
+	\Delta\lambda_{ij} &= \lambda_i - \lambda_j
+	&&\text{(commutator charge)},\label{eq:cell-deltal}\\[4pt]
+	\beta_{ij} &= \log\!\Bigl(\frac{\lambda_i}{\lambda_j}\Bigr)
+	&&\text{(modular frequency)}.\label{eq:cell-betaij}
+\end{align}
+In the nondegenerate case \(c_{ij} > 0\) and \(\beta_{ij} \neq 0\) for all \(i \neq j\).
+
+\paragraph{BKM metric and KKS form.}
+The Bogoliubov–Kubo–Mori information metric on the full manifold of faithful density matrices
+\(D^\times\) is
+\begin{equation}
+	g_\rho(X,Y)
+	=
+	\int_0^1
+	\operatorname{Tr}\!\bigl(\rho^t X \rho^{1-t} Y\bigr)\,\mathrm{d}t,
+	\qquad
+	X,Y \in T_\rho D^\times,
+\end{equation}
+and restricts to any orbit \(O_\lambda\) by restriction of arguments. In the eigenbasis of \(\rho\)
+this has the spectral representation
+\begin{equation}
+	g_\rho(X,Y)
+	=
+	\sum_{i,j=1}^d c_{ij}\, X^\sim_{ij}\, Y^\sim_{ji},
+	\label{eq:cell-bkm}
+\end{equation}
+with \(c_{ij}\) as in \eqref{eq:cell-cij} and \(c_{ii} = \lambda_i\). On \(T_\rho O_\lambda\) only the
+off diagonal coefficients \(c_{ij}\) with \(i \neq j\) appear.
+
+The Kirillov–Kostant–Souriau symplectic form on the orbit is
+\begin{equation}
+	\omega_\rho(X,Y)
+	=
+	\mathrm{i}\,\operatorname{Tr}\bigl(\rho [X,Y]\bigr),
+	\qquad
+	X,Y \in T_\rho O_\lambda.
+	\label{eq:cell-kks}
+\end{equation}
+This is bilinear, antisymmetric, closed and nondegenerate, so \((O_\lambda,\omega)\) is symplectic.
+
+It is convenient to decompose \(T_\rho O_\lambda\) into real two dimensional root planes indexed by
+unordered pairs \(i < j\). On each plane we choose the Hermitian basis
+\begin{equation}
+	E_x^{(ij)} = \frac{1}{\sqrt{2}}(\lvert i\rangle\langle j\rvert + \lvert j\rangle\langle i\rvert),
+	\qquad
+	E_y^{(ij)} = \frac{\mathrm{i}}{\sqrt{2}}(\lvert i\rangle\langle j\rvert - \lvert j\rangle\langle i\rvert),
+	\label{eq:cell-root-basis}
+\end{equation}
+so that \(E_x^{(ij)}, E_y^{(ij)} \in T_\rho O_\lambda\). For a fixed pair \(i < j\) and eigenvalues
+\(\lambda_i,\lambda_j\) in the corresponding eigenspaces, one has the block expressions
+\begin{equation}
+	g_\rho\bigl(E_a^{(ij)},E_b^{(ij)}\bigr) = c_{ij}\,\delta_{ab},
+	\qquad
+	\omega_\rho\bigl(E_x^{(ij)},E_y^{(ij)}\bigr) = \Delta\lambda_{ij},
+	\label{eq:cell-gy-block}
+\end{equation}
+with all other pairings determined by symmetry and antisymmetry.
+
+\paragraph{Fisher tensor and modular spectrum.}
+The Fisher structure is the mixed tensor
+\begin{equation}
+	B_\rho : T_\rho O_\lambda \to T_\rho O_\lambda,
+	\qquad
+	g_\rho(X,B_\rho Y) = \omega_\rho(X,Y)
+	\quad
+	\forall X,Y \in T_\rho O_\lambda,
+	\label{eq:cell-B-def}
+\end{equation}
+equivalently \(B_\rho = g_\rho^{-1}\omega_\rho\). In the root basis \eqref{eq:cell-root-basis} the block
+form \eqref{eq:cell-gy-block} implies
+\begin{equation}
+	B_\rho\big\vert_{(ij)}
+	=
+	\beta_{ij}\, J_0,
+	\qquad
+	\beta_{ij} = \log\!\Bigl(\frac{\lambda_i}{\lambda_j}\Bigr),
+	\qquad
+	J_0 =
+	\begin{pmatrix}
+		0 & 1\\
+		-1 & 0
+	\end{pmatrix},
+	\label{eq:cell-B-block}
+\end{equation}
+so that
+\begin{equation}
+	B_\rho^2\big\vert_{(ij)}
+	=
+	- \beta_{ij}^2\, I_2,
+	\qquad
+	B_\rho^2 = -\Lambda_\rho,
+	\label{eq:cell-B2}
+\end{equation}
+with \(\Lambda_\rho\) positive definite and diagonal in the root plane decomposition. It is often
+useful to package the metric and frequency into the positive Fisher–K\"ahler weights
+\begin{equation}
+	w_{ij} = \lvert\beta_{ij}\rvert\,c_{ij}.
+	\label{eq:cell-wij}
+\end{equation}
+Using \(\log \lambda_i - \log \lambda_j = \log(\lambda_i/\lambda_j)\), one obtains the simple form
+\begin{equation}
+	w_{ij} = \lvert \lambda_i - \lambda_j \rvert.
+\end{equation}
+
+\paragraph{Canonical K\"ahler polarisation.}
+The Fisher tensor admits a canonical polar decomposition. Define the positive operator
+\begin{equation}
+	S_\rho = \sqrt{-B_\rho^2},
+	\label{eq:cell-S-def}
+\end{equation}
+which acts on each root plane as
+\begin{equation}
+	S_\rho\big\vert_{(ij)} = \lvert \beta_{ij} \rvert\, I_2.
+	\label{eq:cell-S-block}
+\end{equation}
+Then set
+\begin{equation}
+	I_\rho = S_\rho^{-1} B_\rho,
+	\qquad
+	h_\rho(X,Y) = g_\rho(S_\rho X,Y).
+	\label{eq:cell-I-h}
+\end{equation}
+On each root plane we have
+\begin{equation}
+	I_\rho\big\vert_{(ij)} = \operatorname{sign}(\beta_{ij})\, J_0,
+	\qquad
+	h_\rho\big\vert_{(ij)} = w_{ij}\, I_2,
+	\label{eq:cell-I-h-block}
+\end{equation}
+and it follows that globally
+\[
+I_\rho^2 = -I,
+\qquad
+h_\rho(I_\rho X,I_\rho Y) = h_\rho(X,Y),
+\qquad
+\omega_\rho(X,Y) = h_\rho(X,I_\rho Y).
+\]
+Thus each single cell \((O_\lambda,g,\omega,B)\) carries a canonical K\"ahler polarisation
+\((h,\omega,I)\). We refer to \((O_\lambda,g,\omega,B)\) as a Fisher–K\"ahler information cell and to
+\((O_\lambda,h,\omega,I)\) as its K\"ahler envelope.
+
+\paragraph{Intrinsic data type for information chemistry.}
+From the point of view of information chemistry, a single cell is not tied to any particular
+choice of coordinates or physical realisation. Its intrinsic data consist of the spectrum \(\lambda\),
+the spectral arrays \(\{c_{ij}\}_{i \neq j}\), \(\{\Delta\lambda_{ij}\}_{i \neq j}\), \(\{\beta_{ij}\}_{i \neq j}\),
+the derived weights \(\{w_{ij}\}_{i \neq j}\), and the induced Fisher–K\"ahler structure \((g,\omega,B)\) with
+K\"ahler envelope \((h,\omega,I)\) on the orbit \(O_\lambda\). In later sections we treat such cells as
+elementary units, couple them through joint Hamiltonians, and study the formation of bound
+clusters and emergent large scale dynamics entirely in terms of these intrinsic Fisher–K\"ahler
+fingerprints.
+\end{document}
